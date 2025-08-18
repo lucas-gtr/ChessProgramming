@@ -1,42 +1,28 @@
-#include <chrono>
 #include <iostream>
 
-#include "ModuleExample/Example.hpp"
-#include "SanitizerTests.hpp"
+#include "GUI/Application.hpp"
+#include "GUI/ChessWidget.hpp"
 
-void testOptimization() {
-  constexpr size_t iterations = 1'000'000'000;
+#include "Engine/Board.hpp"
+#include "Engine/FENParser.hpp"
 
-  auto start = std::chrono::high_resolution_clock::now();
+int main(int argc, char** argv) {
+  Application app(argc, argv);
 
-  long long sum = 0;
-  for(size_t i = 0; i < iterations; ++i) {
-    sum += i;
+  ChessWidget* chessWidget = new ChessWidget();
+  app.setChessWidget(chessWidget);
+
+  Board initial_board = FEN::parseFEN("r1bk3r/p2pBpNp/n4n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 w KQkq - 0 1");
+  chessWidget->drawBoard(initial_board);
+  initial_board.generateMoves();
+  chessWidget->retrieveLegalMoves(initial_board.getMoves());
+
+  if(app.run() != 0) {
+    std::cerr << "Application failed to run." << std::endl;
+    delete chessWidget;
+    return EXIT_FAILURE;
   }
 
-  auto end = std::chrono::high_resolution_clock::now();
-
-  std::chrono::duration<double> elapsed = end - start;
-
-  std::cout << "Elapsed time: " << elapsed.count() << " seconds\n";
-}
-
-int main(int argc, char* argv[]) {
-  // testAddressSanitizer();
-  // testUndefinedBehaviorSanitizer();
-  // testLeakSanitizer();
-  // testSignedIntegerOverflow();
-  // testFloatDivideByZero();
-  // testOptimization();
-
-  Example calculator;
-
-  int a = 5;
-  int b = 10;
-
-  int result = calculator.Add(a, b);
-
-  std::cout << "Result of addition: " << result << std::endl;
-
-  return 0;
+  delete chessWidget;
+  return EXIT_SUCCESS;
 }

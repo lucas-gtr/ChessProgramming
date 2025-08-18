@@ -15,7 +15,7 @@ BUILD_DIR ?= build-$(BUILD_TYPE)
 SRC_DIR := src
 INCLUDE_DIR := include
 
-EXECUTABLE_NAME ?= Template
+EXECUTABLE_NAME ?= ChessProgramming
 TEST_EXECUTABLE_NAME ?= UnitTests
 
 CMAKE := $(shell command -v cmake 2>/dev/null)
